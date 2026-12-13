@@ -30,8 +30,8 @@ A React and TypeScript frontend for the IFBA Internal Control Understanding proj
 
 ## Prerequisites
 
-- Node.js with npm
-- The audit API running locally on `http://localhost:8080`
+- - Node.js with npm
+- Internet access to the audit API
 
 ## Getting Started
 
@@ -52,7 +52,7 @@ A React and TypeScript frontend for the IFBA Internal Control Understanding proj
 The frontend currently sends requests to:
 
 ```text
-POST http://localhost:8080/api/audit/natural-text/{model}
+POST /api/audit/natural-text/{model}
 ```
 
 with the following JSON body:
@@ -63,7 +63,7 @@ with the following JSON body:
 }
 ```
 
-The API response is expected as plain text. The backend must support the model values `hydrogen`, `flash`, and `flash-lite`, and must allow requests from the frontend origin when running locally.
+The API response is expected as plain text. The backend must support the model values `hydrogen`, `flash`, and `flash-lite`. During development, Vite forwards `/api` requests to `https://audit-api-2.onrender.com`.
 
 ## Available Scripts
 
