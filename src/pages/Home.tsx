@@ -5,9 +5,7 @@ import type { ISelectOption } from "../components/select-inline/select-inline.in
 import "./Home.styles.scss";
 import Card from "../components/card/Card";
 
-const API_BASE_URL = import.meta.env.DEV
-  ? "/api/audit/natural-text/"
-  : import.meta.env.VITE_AUDIT_API_BASE_URL;
+const API_BASE_URL = "/api/audit/natural-text/";
 
 const modelOptions: ISelectOption[] = [
   {
