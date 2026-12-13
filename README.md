@@ -49,10 +49,10 @@ A React and TypeScript frontend for the IFBA Internal Control Understanding proj
 
 3. Open the URL shown by Vite, usually `http://localhost:5173`.
 
-The frontend currently sends requests to:
+The frontend sends requests to:
 
 ```text
-POST /api/audit/natural-text/{model}
+POST https://audit-api-2.onrender.com/api/audit/natural-text/{model}
 ```
 
 with the following JSON body:
@@ -63,7 +63,7 @@ with the following JSON body:
 }
 ```
 
-The API response is expected as plain text. The backend must support the model values `hydrogen`, `flash`, and `flash-lite`. During development, Vite forwards `/api` requests to `https://audit-api-2.onrender.com`.
+The API response is expected as plain text. The backend must support the model values `hydrogen`, `flash`, and `flash-lite`. During development, Vite forwards `/api` requests to the configured API origin; production builds call the full API URL directly.
 
 ## Available Scripts
 
