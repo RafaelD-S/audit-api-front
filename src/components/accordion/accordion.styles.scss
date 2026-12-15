@@ -40,7 +40,7 @@
 
   &__content {
     position: relative;
-    max-height: 50px;
+    max-height: 120px;
     overflow: hidden;
     color: #ebebee;
     text-align: left;
@@ -85,12 +85,12 @@
     }
 
     &:not(&--truncated) {
-      padding-bottom: 20px;
+      padding-bottom: 24px;
       max-height: none;
 
       .accordion__fade {
-        background: linear-gradient(transparent, rgb(1, 17, 32));
-        padding-top: 4px;
+        background: transparent;
+        padding-top: 12px;
       }
 
       .accordion__close-icon {

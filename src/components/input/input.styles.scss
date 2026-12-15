@@ -61,6 +61,7 @@
 
     &[aria-disabled="true"] {
       cursor: not-allowed;
+      opacity: 0.5;
 
       & * {
         cursor: not-allowed;
@@ -100,8 +101,26 @@
     }
   }
 
+  &__wrapper--labeled {
+    .input__label {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      color: #90adbb;
+      font-size: 13px;
+      text-align: left;
+    }
+
+    .input {
+      grid-row: 2;
+    }
+
+    .input__select,
+    button {
+      grid-row: 3;
+    }
+  }
+
   &[aria-disabled="true"] {
-    opacity: 0.5;
     cursor: not-allowed;
 
     & * {

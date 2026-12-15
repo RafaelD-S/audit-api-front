@@ -3,7 +3,7 @@ import type { ISelectInline } from "./select-inline.interface";
 
 const SelectInline = ({ label = "Modelo", options = [], ...rest }: ISelectInline) => {
   return (
-    <div className="select-inline">
+    <div className="select-inline" aria-disabled={rest.disabled}>
       <label className="select-inline__label">
         {label}
         <select aria-label={label} defaultValue={options[0]?.value} {...rest}>

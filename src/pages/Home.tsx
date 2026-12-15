@@ -2,6 +2,8 @@ import { useState } from "react";
 import Input from "../components/input/Input";
 import SelectInline from "../components/select-inline/Select-inline";
 import type { ISelectOption } from "../components/select-inline/select-inline.interface";
+import ContentSwitcher from "../components/content-switcher/ContentSwitcher";
+import TextField from "../components/text-field/TextField";
 import "./Home.styles.scss";
 import Accordion from "../components/accordion/Accordion";
 
@@ -22,8 +24,24 @@ const modelOptions: ISelectOption[] = [
   },
 ];
 
+type InputMode = "natural" | "separate";
+
+const inputModeOptions = [
+  { label: "Texto natural", value: "natural" },
+  { label: "Informar links", value: "separate" },
+] satisfies { label: string; value: InputMode }[];
+
 const Home = () => {
   const [inputValue, setInputValue] = useState<string>(localStorage.getItem("inputValue") || "");
+  const [meetingMinutesLink, setMeetingMinutesLink] = useState<string>(
+    localStorage.getItem("meetingMinutesLink") || "",
+  );
+  const [questionnaireLink, setQuestionnaireLink] = useState<string>(
+    localStorage.getItem("questionnaireLink") || "",
+  );
+  const [inputMode, setInputMode] = useState<InputMode>(
+    localStorage.getItem("inputMode") === "separate" ? "separate" : "natural",
+  );
   const [responseTextList, setResponseTextList] = useState<{ content: string; model: string }[]>(
     JSON.parse(localStorage.getItem("responses") ?? "[]"),
   );
@@ -33,6 +51,24 @@ const Home = () => {
 
   const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    let entry = inputValue;
+
+    if (inputMode === "natural") {
+      const links = inputValue.match(/(?:https?:\/\/|www\.)[^\s]+/gi) ?? [];
+      if (links.length !== 2) {
+        setErrorMessage("É necessário informar exatamente dois links.");
+        return;
+      }
+    } else {
+      const isLink = (value: string) => /^(?:https?:\/\/|www\.)\S+$/i.test(value.trim());
+      if (!isLink(meetingMinutesLink) || !isLink(questionnaireLink)) {
+        setErrorMessage("Informe um link válido para cada documento.");
+        return;
+      }
+
+      entry = `Esse é o link da Ata de Reunião Preliminar: ${meetingMinutesLink.trim()}. O Questionário de Avaliação do Controle Interno está em ${questionnaireLink.trim()}`;
+    }
 
     try {
       setLoading(true);
@@ -44,7 +80,7 @@ const Home = () => {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          entrada: inputValue,
+          entrada: entry,
         }),
       });
 
@@ -76,19 +112,67 @@ const Home = () => {
           {errorMessage.length > 0 && <p className="home__error">{errorMessage}</p>}
         </div>
         <form className="home__form" onSubmit={handleSubmit}>
+          <ContentSwitcher
+            ariaLabel="Forma de informar os links"
+            options={inputModeOptions}
+            value={inputMode}
+            onChange={(mode) => {
+              setInputMode(mode);
+              localStorage.setItem("inputMode", mode);
+              setErrorMessage("");
+            }}
+          />
+          {inputMode === "separate" && (
+            <TextField
+              id="meeting-minutes-link"
+              label="Link da Ata de Reunião Preliminar"
+              type="text"
+              inputMode="url"
+              placeholder="https://..."
+              value={meetingMinutesLink}
+              disabled={loading}
+              onChange={(e) => {
+                localStorage.setItem("meetingMinutesLink", e.target.value);
+                setMeetingMinutesLink(e.target.value);
+                setErrorMessage("");
+              }}
+            />
+          )}
           <Input
-            placeholder="Coloque aqui o seu link"
-            value={inputValue}
+            label={
+              inputMode === "separate"
+                ? "Link do Questionário de Avaliação do Controle Interno"
+                : undefined
+            }
+            id={inputMode === "separate" ? "questionnaire-link" : undefined}
+            placeholder={
+              inputMode === "natural"
+                ? "Descreva onde estão os links da ata e do questionário"
+                : "Link do Questionário de Avaliação do Controle Interno"
+            }
+            aria-label={
+              inputMode === "separate"
+                ? "Link do Questionário de Avaliação do Controle Interno"
+                : "Descreva onde estão os links da ata e do questionário"
+            }
+            value={inputMode === "natural" ? inputValue : questionnaireLink}
             selectInline={
               <SelectInline
                 label="Modelos"
                 options={modelOptions}
+                disabled={loading}
                 onChange={(e) => setSelectedModel(e.target.value)}
               />
             }
             onChange={(e) => {
-              localStorage.setItem("inputValue", e.target.value);
-              setInputValue(e.target.value);
+              if (inputMode === "natural") {
+                localStorage.setItem("inputValue", e.target.value);
+                setInputValue(e.target.value);
+              } else {
+                localStorage.setItem("questionnaireLink", e.target.value);
+                setQuestionnaireLink(e.target.value);
+              }
+              setErrorMessage("");
             }}
             disabled={loading}
           />
@@ -96,23 +180,25 @@ const Home = () => {
 
         {responseTextList.length > 0 && (
           <div className="home__responses">
-            {responseTextList.map((item) => (
-              <Accordion
-                model={
-                  modelOptions.find((option) => option.value === item.model)?.label ?? item.model
-                }
-                key={`${item.model}-${item.content}`}
-                content={item.content}
-                onDelete={() => {
-                  setResponseTextList((response) => {
-                    const newItens = response.filter((f) => f.content !== item.content);
-                    localStorage.setItem("responses", JSON.stringify(newItens));
+            {responseTextList
+              .map((item) => (
+                <Accordion
+                  model={
+                    modelOptions.find((option) => option.value === item.model)?.label ?? item.model
+                  }
+                  key={`${item.model}-${item.content}`}
+                  content={item.content}
+                  onDelete={() => {
+                    setResponseTextList((response) => {
+                      const newItens = response.filter((f) => f.content !== item.content);
+                      localStorage.setItem("responses", JSON.stringify(newItens));
 
-                    return newItens;
-                  });
-                }}
-              />
-            ))}
+                      return newItens;
+                    });
+                  }}
+                />
+              ))
+              .reverse()}
           </div>
         )}
       </div>

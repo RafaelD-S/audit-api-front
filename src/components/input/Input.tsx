@@ -4,8 +4,9 @@ import LoadingSVG from "../../assets/loading.svg";
 import { useLayoutEffect, useRef, type ChangeEvent } from "react";
 import "./input.styles.scss";
 
-const Input = ({ selectInline, disabled, ...rest }: IInput) => {
+const Input = ({ selectInline, disabled, label, id, ...rest }: IInput) => {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const textareaId = id ?? (label ? "AI-textarea" : undefined);
 
   const resizeTextarea = (textarea: HTMLTextAreaElement) => {
     textarea.style.height = "0px";
@@ -24,10 +25,19 @@ const Input = ({ selectInline, disabled, ...rest }: IInput) => {
   };
 
   return (
-    <div className="input__wrapper" aria-disabled={disabled}>
+    <div
+      className={`input__wrapper${label ? " input__wrapper--labeled" : ""}`}
+      aria-disabled={disabled}
+    >
+      {label && (
+        <label className="input__label" htmlFor={textareaId}>
+          {label}
+        </label>
+      )}
       <div className="input" aria-disabled={disabled}>
         <textarea
           {...rest}
+          id={textareaId}
           name="AI-textarea"
           ref={textareaRef}
           rows={1}

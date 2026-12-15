@@ -26,6 +26,12 @@
     overflow-y: auto;
   }
 
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
   &__header {
     h1 {
       color: #ebebee;

@@ -21,9 +21,23 @@
       outline: none;
     }
 
+    &:disabled {
+      color: #78889f;
+      cursor: not-allowed;
+    }
+
     option {
       color: #cbd8ee;
       background-color: #30415d;
+    }
+  }
+
+  &[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+
+    & * {
+      cursor: not-allowed;
     }
   }
 }

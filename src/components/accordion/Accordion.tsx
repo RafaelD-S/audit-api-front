@@ -7,7 +7,7 @@ import useTypewriter from "../../utils/useTypingEffect";
 import MarkdownRenderer from "../MarkdownRenderer/MarkdownRenderer";
 import "./accordion.styles.scss";
 
-const COLLAPSED_HEIGHT = 50;
+const COLLAPSED_HEIGHT = 120;
 
 const Accordion = ({
   onDelete,
