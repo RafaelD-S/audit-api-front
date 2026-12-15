@@ -5,16 +5,15 @@
     color: #90adbb;
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 4px;
     font-size: 14px;
   }
 
   select {
-    border: 1px solid #53657f;
-    border-radius: 8px;
-    padding: 4px 0 4px 8px;
     color: #cbd8ee;
-    background-color: #30415d;
+    padding: 4px 0;
+    background-color: transparent;
+    border: none;
     font-size: 14px;
     cursor: pointer;
 

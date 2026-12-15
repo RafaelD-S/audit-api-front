@@ -24,7 +24,7 @@ const Input = ({ selectInline, disabled, ...rest }: IInput) => {
   };
 
   return (
-    <div className="input__wrapper">
+    <div className="input__wrapper" aria-disabled={disabled}>
       <div className="input" aria-disabled={disabled}>
         <textarea
           {...rest}
@@ -35,10 +35,8 @@ const Input = ({ selectInline, disabled, ...rest }: IInput) => {
           disabled={disabled}
           aria-disabled={disabled}
         />
-        <div className="input__actions">
-          <div className="input__select">{selectInline}</div>
-        </div>
       </div>
+      {selectInline && <div className="input__select">{selectInline}</div>}
       <button type="submit" disabled={disabled} aria-disabled={disabled}>
         <img src={disabled ? LoadingSVG : SendSVG} alt="Send" />
       </button>
