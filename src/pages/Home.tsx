@@ -3,7 +3,7 @@ import Input from "../components/input/Input";
 import SelectInline from "../components/select-inline/Select-inline";
 import type { ISelectOption } from "../components/select-inline/select-inline.interface";
 import "./Home.styles.scss";
-import Card from "../components/card/Card";
+import Accordion from "../components/accordion/Accordion";
 
 const API_BASE_URL = "/api/audit/natural-text/";
 
@@ -73,6 +73,7 @@ const Home = () => {
           <h1>IFBA</h1>
           <h2>Entendimento do Controle Interno</h2>
           <h3>Rafael Dantas - Liz Maria - Vinicius Santos - Sheldon Mesquita</h3>
+          {errorMessage.length > 0 && <p className="home__error">{errorMessage}</p>}
         </div>
         <form className="home__form" onSubmit={handleSubmit}>
           <Input
@@ -93,27 +94,23 @@ const Home = () => {
           />
         </form>
 
-        {errorMessage.length > 0 && <p className="home__error">{errorMessage}</p>}
-
         {responseTextList.length > 0 && (
-          <div className="home__card-list__container">
-            <div className="home__card-list">
-              {responseTextList.map((item) => (
-                <Card
-                  overline={item.model}
-                  key={`${item.model}-${item.content}`}
-                  content={item.content}
-                  onClose={() => {
-                    setResponseTextList((response) => {
-                      const newItens = response.filter((f) => f.content !== item.content);
-                      localStorage.setItem("responses", JSON.stringify(newItens));
+          <div className="home__responses">
+            {responseTextList.map((item) => (
+              <Accordion
+                model={modelOptions.find((option) => option.value === item.model)?.label ?? item.model}
+                key={`${item.model}-${item.content}`}
+                content={item.content}
+                onDelete={() => {
+                  setResponseTextList((response) => {
+                    const newItens = response.filter((f) => f.content !== item.content);
+                    localStorage.setItem("responses", JSON.stringify(newItens));
 
-                      return newItens;
-                    });
-                  }}
-                />
-              ))}
-            </div>
+                    return newItens;
+                  });
+                }}
+              />
+            ))}
           </div>
         )}
       </div>

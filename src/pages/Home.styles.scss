@@ -10,10 +10,7 @@
   align-items: center;
 
   &__error {
-    position: absolute;
-    top: calc(100% + 16px);
-    left: 0;
-    right: 0;
+    padding-top: 12px;
     color: rgb(197, 22, 60);
     font-weight: 700;
   }
@@ -24,38 +21,28 @@
     gap: 4px;
   }
 
-  &__card-list {
-    max-width: 100%;
-    padding: 8px;
-    column-gap: 12px;
-
-    columns: 2;
-    column-gap: 16px;
-
-    &__container {
-      max-height: 50vh;
-      overflow: auto;
-    }
-
-    @media (max-width: 500px) {
-      columns: 1;
-    }
+  &__responses {
+    max-height: 50vh;
+    overflow-y: auto;
   }
 
   &__header {
     h1 {
       color: #ebebee;
       letter-spacing: 3px;
+      font-size: 24px;
     }
 
     h2 {
       color: #a5becf;
       font-weight: 600;
+      font-size: 18px;
     }
 
     h3 {
       color: #a5a5ce;
       font-weight: 500;
+      font-size: 14px;
     }
   }
 
@@ -67,5 +54,9 @@
     flex-direction: column;
     gap: 22px;
     text-align: center;
+  }
+
+  @media (max-width: 500px) {
+    padding: 32px 12px;
   }
 }
