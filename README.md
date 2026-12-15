@@ -6,7 +6,6 @@ A React and TypeScript frontend for the IFBA Internal Control Understanding proj
 
 <img width="1915" height="903" alt="image" src="https://github.com/user-attachments/assets/3e394cc9-5b08-4afd-a49a-0d5d69d58113" />
 
-
 ## Features
 
 - Submit natural-language audit requests.
@@ -16,7 +15,7 @@ A React and TypeScript frontend for the IFBA Internal Control Understanding proj
   - Gemini Flash Lite
 - Display API responses with Markdown and GitHub-Flavored Markdown support.
 - Animate response text as it is rendered.
-- Copy responses to the clipboard or remove individual response cards.
+- Copy responses to the clipboard or remove individual response responses.
 - Disable the form while a request is being processed.
 
 ## Tech Stack

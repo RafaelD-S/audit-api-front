@@ -98,7 +98,9 @@ const Home = () => {
           <div className="home__responses">
             {responseTextList.map((item) => (
               <Accordion
-                model={modelOptions.find((option) => option.value === item.model)?.label ?? item.model}
+                model={
+                  modelOptions.find((option) => option.value === item.model)?.label ?? item.model
+                }
                 key={`${item.model}-${item.content}`}
                 content={item.content}
                 onDelete={() => {
