@@ -104,7 +104,13 @@ const Home = () => {
 
   return (
     <section className="home">
-      <div className="home__content">
+      <div
+        className={
+          responseTextList.length > 0
+            ? "home__content home__content--has-responses"
+            : "home__content"
+        }
+      >
         <div className="home__header">
           <h1>IFBA</h1>
           <h2>Entendimento do Controle Interno</h2>

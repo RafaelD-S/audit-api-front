@@ -1,5 +1,4 @@
 .content-switcher {
-  align-self: center;
   display: flex;
   gap: 4px;
   padding: 4px;
@@ -9,12 +8,15 @@
   button {
     padding: 8px 12px;
     border: none;
+    width: 100%;
     border-radius: 9px;
     color: #a5becf;
     background: transparent;
     font-size: 13px;
     cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
 
     &:hover,
     &[aria-pressed="true"] {
